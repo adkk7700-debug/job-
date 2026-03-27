@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>منظم بدر</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+}
+
+input {
+    padding: 12px;
+    width: 65%;
+    border: none;
+    border-radius: 10px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.add-btn {
+    background: #22c55e;
+    color: white;
+}
+
+.task {
+    background: #1e293b;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete {
+    background: #ef4444;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+td, th {
+    border: 1px solid #334155;
+    padding: 10px;
+}
+
+th {
+    background: #1e293b;
+}
+</style>
+</head>
+
+
+
+
+
+
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+
+<h1>🔥 منظم بدر اليومي</h1>
+
+<div class="container">
+
+<table>
+<tr>
+<th>الوقت</th>
+<th>النشاط</th>
+</tr>
+
+<tr><td>8:00 → 1:30</td><td>🏫 المدرسة</td></tr>
+<tr><td>2:00 → 3:30</td><td>📚 مذاكرة</td></tr>
+<tr><td>3:30 → 4:30</td><td>🎬 يوتيوب</td></tr>
+<tr><td>4:30 → 5:30</td><td>😌 راحة</td></tr>
+<tr><td>المغرب → العشاء</td><td>📖 قرآن</td></tr>
+
+</table>
+
+<h2>✅ مهامي</h2>
+
+<input type="text" id="taskInput" placeholder="اكتب مهمة...">
+<button class="add-btn" onclick="addTask()">إضافة</button>
+
+<div id="tasks"></div>
+
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function renderTasks() {
+    let container = document.getElementById("tasks");
+    container.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        let div = document.createElement("div");
+        div.className = "task";
+
+        div.innerHTML = `
+            <span>${task}</span>
+            <button class="delete" onclick="deleteTask(${index})">❌</button>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+function addTask() {
+    let input = document.getElementById("taskInput");
+    if (input.value === "") return;
+
+    tasks.push(input.value);
+    input.value = "";
+
+    saveTasks();
+    renderTasks();
+}
+
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    saveTasks();
+    renderTasks();
+}
+
+renderTasks();
+</script>
+
+
+
+
+
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
